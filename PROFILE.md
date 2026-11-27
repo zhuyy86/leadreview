@@ -1,10 +1,16 @@
 # Yiyu Zhu · 朱奕宇
 
-**Full-stack software engineering · AI application integration · reliable APIs**
+**Remote software development · API integrations · automation and QA**
 
-I build and verify the path between an AI or business event and the application that acts on it. My portfolio includes a durable callback queue, an order reconciliation workbench, and an AI review flow with explicit decision boundaries.
+I build and test data imports, API handoffs and background jobs. I’m based in Haikou, China (UTC+8), available now for up to 20 hours per week, and prefer written briefs and updates. I deliver code, repeatable checks and handover notes.
 
 [English résumé](resume/Resume_EN.md) · [中文简历](resume/Resume_ZH.md) · [PDF (EN)](resume/Resume_EN.pdf) · [PDF（中文）](resume/Resume_ZH.pdf) · [Word (EN)](resume/Resume_EN.docx) · [Word（中文）](resume/Resume_ZH.docx) · [Email](mailto:zhuyy8612@gmail.com)
+
+## Intake QA · Form to CRM
+
+A local Node.js sample accepts a lead from a responsive form and validates both the input and the simulated CRM receipt with Ajv. Playwright verified 11 invocations across API checks, desktop Chromium and a mobile viewport. When the mock CRM saves a record but the first confirmation is lost, the retry returns the same receipt and creates no second record.
+
+[Run the sample and inspect the results](intake-qa)
 
 ## Featured project · RunLedger
 

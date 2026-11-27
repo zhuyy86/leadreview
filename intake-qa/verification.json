@@ -1,0 +1,63 @@
+{
+  "dateChina": "2026-11-28",
+  "environment": "Windows, Node.js 24.1.0, Playwright 1.65.1, Chromium 153.0.8010.12",
+  "passed": 11,
+  "failed": 0,
+  "results": [
+    {
+      "case": "invalid fields return 422 and identify the fields",
+      "project": "Desktop Chromium",
+      "result": "passed"
+    },
+    {
+      "case": "malformed JSON returns 400",
+      "project": "Desktop Chromium",
+      "result": "passed"
+    },
+    {
+      "case": "concurrent duplicates return one creation and the same receipt",
+      "project": "Desktop Chromium",
+      "result": "passed"
+    },
+    {
+      "case": "same key with changed content returns a conflict",
+      "project": "Desktop Chromium",
+      "result": "passed"
+    },
+    {
+      "case": "a temporary failure before the CRM write can be retried",
+      "project": "Desktop Chromium",
+      "result": "passed"
+    },
+    {
+      "case": "form creates a CRM record and shows its receipt",
+      "project": "Desktop Chromium",
+      "result": "passed"
+    },
+    {
+      "case": "form creates a CRM record and shows its receipt",
+      "project": "Mobile viewport",
+      "result": "passed"
+    },
+    {
+      "case": "retry after a lost confirmation recovers the original CRM record",
+      "project": "Desktop Chromium",
+      "result": "passed"
+    },
+    {
+      "case": "retry after a lost confirmation recovers the original CRM record",
+      "project": "Mobile viewport",
+      "result": "passed"
+    },
+    {
+      "case": "invalid CRM receipt never shows a success message",
+      "project": "Desktop Chromium",
+      "result": "passed"
+    },
+    {
+      "case": "invalid CRM receipt never shows a success message",
+      "project": "Mobile viewport",
+      "result": "passed"
+    }
+  ]
+}

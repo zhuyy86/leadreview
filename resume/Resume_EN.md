@@ -1,44 +1,35 @@
 # Yiyu Zhu
 
-Full-Stack Software Engineer
+Remote Software Developer | API Integrations, Automation and QA
 
-[zhuyy8612@gmail.com](mailto:zhuyy8612@gmail.com) · [GitHub portfolio](https://github.com/zhuyy86/leadreview/blob/main/PROFILE.md) · Remote contracts · 20 hours/week · China UTC+8
+[Email](mailto:zhuyy8612@gmail.com) · [GitHub portfolio](https://github.com/zhuyy86/leadreview/blob/main/PROFILE.md) · Haikou, China (UTC+8) · 20 hours/week · Available now
 
-Builds Node.js and Python applications with persistent state, failure recovery and reproducible tests. Supports AI application integration at China Telecom.
-
-**Stack:** JavaScript / Node.js 24 · Python · SQL / SQLite · HTTP APIs · pandas / openpyxl · Streamlit · pytest · GitHub Actions
-
-## RunLedger Durable Webhook Delivery
-
-Independent project · Node.js 24 · SQLite · Browser console · Nov 2026 · [Source and verification](https://github.com/zhuyy86/leadreview/tree/main/runledger)
-
-Delivers AI job completion events and exposes retries, receiver outages and dead-letter recovery in an operator console.
-
-- Commits events and queue records together. Canonical payloads deduplicate by idempotency key; conflicts return HTTP 409. Expiring leases fence stale worker completions.
-- Signs HTTP bodies with HMAC. A persistent inbox deduplicates redelivery after a lost acknowledgment; replay preserves delivery IDs and earlier attempt generations.
-- Adds persistent dispatch pause/resume and atomic batch replay with expected-generation checks, idempotent operation receipts and an audit view. Verifies competing operator processes and lost-response recovery.
-- Serves indexed retained-history lookup across the active ledger and up to 20 signed archives. The console exposes cache health plus a bounded rolling latency histogram with configurable p95 warning/critical thresholds; signed activation retains a rollback source.
-- 103 Node.js scenarios cover recovery, archives, activation/concurrency, latency alerts, query plans and HTTP contracts. A local 20k-active/10k-archive, four-archive lookup measured 97.99 ms cold and 29.63 ms warm (3.3x). Linux/Windows and browser CI pass.
-
-## Selected Projects
-
-**[OrderCheck Order Data Quality Workbench](https://github.com/zhuyy86/ordercheck)** Validates money with Decimal, isolates conflicting order groups and exports a seven-sheet audit workbook. Publishes ZIP reports exclusively and replaces KPI JSON after staging and sync. Seventy-eight tests cover rules, provenance, UI/CLI behavior, invalid KPI input and export failures.
-
-**[PriceWatch Historical Monitoring](https://github.com/zhuyy86/pricewatch)** Commits SQLite snapshots and recoverable export intents together. Incremental CSV recovery hashes and writes one saved chunk at a time; HTML and alert JSON use durable receipts. Backlog age supports health probes; 78 tests cover recovery and concurrent exporters.
-
-**[LeadReview and API Contract Lab](https://github.com/zhuyy86/leadreview)** Separates AI extraction, deterministic scoring and human review. Generated n8n code is tested without module globals. HTTP/JSON/SSE regression tooling passes 18 self-tests; lead rules have 17 explicit assertions.
+I build and test small software modules for data imports, API handoffs and background jobs. I work from written briefs and deliver code, reproducible checks and handover notes.
 
 ## Experience
 
-**China Telecom Innovation Product Operations Center** · Jun 2026-Present
+**China Telecom | Innovation Product Operations Center** · Jun 2026–Present
 
-- Support AI application integration: reproduce recognition, configuration and event-delivery failures; adjust conditions and retest to isolate the cause.
-- Record expected and actual behavior, reproduction steps and retest results; maintain configuration checks for project support.
+- Support AI and IoT application delivery. Reproduce issues across device input, platform configuration, recognition output and event delivery, then retest under controlled conditions.
+- Document expected and actual behavior, reproduction steps and retest results so technical and operations teams can act on findings.
 
-## Education and Languages
+## Selected Portfolio Projects
 
-City University of Hong Kong · MSc, Electronic Information Engineering · Sep 2025-Jun 2026
+**Intake QA | Form-to-CRM integration tests** · [Source and verification](https://github.com/zhuyy86/leadreview/tree/main/intake-qa)
+- Built a responsive form and a Node.js intake API using Ajv to validate requests and CRM receipts.
+- Passed 11 local Playwright checks across API tests, desktop Chromium and a mobile viewport. Simulated a CRM write followed by lost confirmation and verified that retrying recovered the same record.
 
-Sun Yat-sen University · BEng, Aerospace Engineering · Sep 2021-Jun 2025
+**RunLedger | Webhook delivery and recovery** · [Source and tests](https://github.com/zhuyy86/leadreview/tree/main/runledger)
+- Built a Node.js/SQLite delivery queue with worker leases, retries and an operator console for inspecting and replaying failed callbacks.
+- A local run submitted 200 requests, including 100 repeats. It produced 100 deliveries and 100 receiver records. Separate tests reproduced worker shutdown and recovery after a receiver outage.
 
-Native Mandarin · English CET-6 505 · English-medium postgraduate study
+**OrderCheck | Data import validation** · [Source and tests](https://github.com/zhuyy86/ordercheck)
+- Validates CSV/XLSX order data, isolates conflicting records and generates a seven-sheet Excel audit report with source-row references. The repository documents 78 tests and upstream attribution.
+
+## Skills and Education
+
+**Skills** · JavaScript, Node.js, Python, SQL/SQLite, HTTP/JSON APIs, Playwright, JSON Schema, pandas, Excel reporting, Git
+
+**Education** · City University of Hong Kong, MSc Electronic Information Engineering (2026) · Sun Yat-sen University, BEng Aerospace Engineering (2025)
+
+**Languages** · Native Mandarin · English CET-6 505 · English-medium postgraduate study

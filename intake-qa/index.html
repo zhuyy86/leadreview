@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intake QA | Lead handoff demo</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #17242d; background: #f1f5f7; }
+    * { box-sizing: border-box; }
+    main { width: min(100% - 2rem, 33rem); margin: 3rem auto; }
+    h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); margin-bottom: .5rem; }
+    p { line-height: 1.5; }
+    form { display: grid; gap: 1rem; margin-top: 1.5rem; padding: 1.3rem; background: white; border: 1px solid #d2dde4; border-radius: 1rem; }
+    label { display: grid; gap: .35rem; font-weight: 600; }
+    input, select, button { font: inherit; min-height: 2.75rem; width: 100%; border-radius: .45rem; padding: .5rem .75rem; }
+    input, select { border: 1px solid #81929e; background: white; }
+    button { border: 0; color: white; background: #14584f; font-weight: 650; cursor: pointer; }
+    button:disabled { opacity: .55; }
+    [role=status] { margin: 0; overflow-wrap: anywhere; }
+    [role=status]:empty { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Lead intake</h1>
+    <p>Send a sample lead to the local CRM and check the returned receipt.</p>
+    <form id="intake">
+      <label>Name <input name="name" required maxlength="100" autocomplete="off"></label>
+      <label>Email <input name="email" type="email" required maxlength="254" autocomplete="off"></label>
+      <label>Source
+        <select name="source">
+          <option value="website">Website</option>
+          <option value="referral">Referral</option>
+        </select>
+      </label>
+      <button type="submit">Submit lead</button>
+      <p role="status"></p>
+    </form>
+  </main>
+  <script>
+    const form = document.querySelector('#intake');
+    const button = form.querySelector('button');
+    const statusText = form.querySelector('[role=status]');
+    let previousBody;
+    let key;
+    let inFlight = false;
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (inFlight) return;
+      const body = JSON.stringify(Object.fromEntries(new FormData(form)));
+      if (body !== previousBody) {
+        key = crypto.randomUUID();
+        previousBody = body;
+      }
+      inFlight = true;
+      button.disabled = true;
+      statusText.textContent = 'Sending…';
+      try {
+        const response = await fetch('/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key },
+          body
+        });
+        const result = await response.json();
+        if (response.ok) {
+          statusText.textContent = 'Lead accepted. Receipt ' + result.leadId;
+        } else if (response.status === 503) {
+          statusText.textContent = 'CRM unavailable. Retry without changing the form.';
+        } else if (response.status === 502) {
+          statusText.textContent = 'CRM returned an invalid receipt. Contact support.';
+        } else {
+          statusText.textContent = 'Submission rejected. Check the form and try again.';
+        }
+      } catch {
+        statusText.textContent = 'Could not confirm delivery. Retry without changing the form.';
+      } finally {
+        inFlight = false;
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

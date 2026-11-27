@@ -1,0 +1,51 @@
+{
+  "source": "GitHub public repository API",
+  "snapshotDateChina": "2026-11-27",
+  "repositories": [
+    {
+      "repo": "microsoft/playwright",
+      "stars": 101186,
+      "license": "Apache-2.0",
+      "archived": false,
+      "url": "https://github.com/microsoft/playwright",
+      "pushed": "2026-11-27T09:20:10Z",
+      "used": true
+    },
+    {
+      "repo": "ajv-validator/ajv",
+      "stars": 14887,
+      "license": "MIT",
+      "archived": false,
+      "url": "https://github.com/ajv-validator/ajv",
+      "pushed": "2026-09-06T19:59:32Z",
+      "used": true
+    },
+    {
+      "repo": "stoplightio/prism",
+      "stars": 5077,
+      "license": "Apache-2.0",
+      "archived": false,
+      "url": "https://github.com/stoplightio/prism",
+      "pushed": "2026-11-23T14:42:10Z",
+      "used": false
+    },
+    {
+      "repo": "pact-foundation/pact-js",
+      "stars": 1829,
+      "license": "NOASSERTION",
+      "archived": false,
+      "url": "https://github.com/pact-foundation/pact-js",
+      "pushed": "2026-11-27T15:52:38Z",
+      "used": false
+    },
+    {
+      "repo": "schemathesis/schemathesis",
+      "stars": 3828,
+      "license": "MIT",
+      "archived": false,
+      "url": "https://github.com/schemathesis/schemathesis",
+      "pushed": "2026-11-27T15:28:34Z",
+      "used": false
+    }
+  ]
+}

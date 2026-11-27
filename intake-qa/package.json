@@ -1,0 +1,16 @@
+{
+  "name": "intake-qa",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "dependencies": {
+    "ajv": "8.20.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}
